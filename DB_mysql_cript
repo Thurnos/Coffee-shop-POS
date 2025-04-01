@@ -1,0 +1,142 @@
+CREATE DATABASE IF NOT EXISTS coffee_shop;
+USE coffee_shop;
+
+-- Users (roles: customer, waiter, manager)
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('CUSTOMER', 'WAITER', 'MANAGER') NOT NULL
+);
+
+-- Inventory (tracks stock levels)
+CREATE TABLE inventory (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    quantity DECIMAL(10,2) NOT NULL,
+    unit ENUM('KG', 'LITERS', 'UNITS') NOT NULL,
+    min_required DECIMAL(10,2) NOT NULL COMMENT 'Minimum stock before restock alert'
+);
+
+-- Menu Items
+CREATE TABLE menu (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    seasonal BOOLEAN DEFAULT FALSE,
+    available BOOLEAN DEFAULT TRUE
+);
+
+-- Ingredients for Menu Items
+CREATE TABLE menu_ingredients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    menu_item_id INT NOT NULL,
+    inventory_id INT NOT NULL,
+    quantity DECIMAL(10,2) NOT NULL,
+    unit ENUM('KG', 'LITERS', 'UNITS') NOT NULL,
+    FOREIGN KEY (menu_item_id) REFERENCES menu(id) ON DELETE CASCADE,
+    FOREIGN KEY (inventory_id) REFERENCES inventory(id) ON DELETE CASCADE
+);
+
+-- Tables in the coffee shop
+CREATE TABLE tables (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    table_number INT NOT NULL UNIQUE,
+    seats INT NOT NULL
+);
+
+-- Orders
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    table_id INT NULL COMMENT 'NULL if takeout/delivery',
+    status ENUM('PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED') DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (table_id) REFERENCES tables(id) ON DELETE SET NULL
+);
+
+-- Ordered Items
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    menu_item_id INT NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL COMMENT 'Price at time of order',
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (menu_item_id) REFERENCES menu(id) ON DELETE CASCADE
+);
+
+-- Extra Charges (e.g., extra cheese, extra potatoes)
+CREATE TABLE order_extras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_item_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    additional_price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_item_id) REFERENCES order_items(id) ON DELETE CASCADE
+);
+
+-- Discounts (for promotions)
+CREATE TABLE discounts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    percentage DECIMAL(5,2) NOT NULL,
+    valid_until DATE NOT NULL
+);
+
+-- Applying Discounts to Orders
+CREATE TABLE order_discounts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    discount_id INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (discount_id) REFERENCES discounts(id) ON DELETE CASCADE
+);
+
+-- Tips
+CREATE TABLE tips (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    waiter_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (waiter_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Receipts
+CREATE TABLE receipts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    paid BOOLEAN DEFAULT FALSE,
+    payment_method ENUM('CASH', 'CARD', 'ONLINE') NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
+
+-- Waiter Shifts
+CREATE TABLE shifts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    waiter_id INT NOT NULL,
+    start_time TIMESTAMP NOT NULL,
+    end_time TIMESTAMP NOT NULL,
+    FOREIGN KEY (waiter_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Reservations
+CREATE TABLE reservations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    table_id INT NOT NULL,
+    reservation_time TIMESTAMP NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (table_id) REFERENCES tables(id) ON DELETE CASCADE
+);
+
+-- Delivery Orders
+CREATE TABLE deliveries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    status ENUM('PENDING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED') DEFAULT 'PENDING',
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
