@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: brew-pos
+  datasource:
+    # Dev default: file-based H2, survives restarts. Use the "postgres" profile for production.
+    url: jdbc:h2:file:./data/brewpos;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true   # http://localhost:8080/h2-console (dev only)
+
+brew:
+  shop-name: "BREW CAFE"
+  currency: "EUR"
+  timezone: "Europe/Sofia"
+  loyalty:
+    points-per-coupon: 50
+    coupon-value: 5.00
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/brewpos
+    username: brewpos
+    password: ${DB_PASSWORD}
+  h2:
+    console:
+      enabled: false
