@@ -1,0 +1,64 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 12h          # a shift; people stay logged in on the counter tablet
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: brew-pos
+  datasource:
+    # Dev default: file-based H2, survives restarts. Use the "postgres" profile for production.
+    url: jdbc:h2:file:./data/brewpos;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  flyway:
+    enabled: true           # builds and upgrades the database from src/main/resources/db/migration
+  jpa:
+    hibernate:
+      ddl-auto: validate    # the app only CHECKS the tables match the code; it never changes them
+    open-in-view: false
+  h2:
+    console:
+      enabled: false        # also blocked by the security rules; use the "dev" profile if you really need it
+
+brew:
+  currency: "EUR"
+  timezone: "Europe/Sofia"
+  loyalty:
+    points-per-coupon: 50
+    coupon-value: 5.00
+  shifts:
+    required: false         # true = nobody can take orders until a shift (cash drawer session) is open
+  bootstrap:
+    # First start only: password of the "owner" login. Leave empty to get a random one printed in the log.
+    owner-password: ${BREW_OWNER_PASSWORD:}
+  printing:
+    enabled: true
+    charset: CP858          # Java name of the printer's character table (CP858 = Western Europe + euro sign)
+    code-page: 19           # the same table's number on the printer (ESC t n); check your printer's manual
+    width: 42               # characters per line: 42 for 80 mm paper, 32 for 58 mm
+    open-drawer-on-cash: false
+    max-attempts: 5
+    # One entry per station. A station without its own printer uses "receipt". With nothing set, slips go to the log.
+    printers:
+      receipt: { type: LOG }
+      # receipt: { type: NETWORK, host: 192.168.1.50, port: 9100 }
+      # barista: { type: NETWORK, host: 192.168.1.51 }
+      # kitchen: { type: FILE, device: /dev/usb/lp0 }
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/brewpos}
+    username: ${DB_USER:brewpos}
+    password: ${DB_PASSWORD}
+  h2:
+    console:
+      enabled: false

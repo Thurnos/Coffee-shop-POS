@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brew POS</title>
+<style>
+:root{--bg:#f3efe8;--sf:#fffdf9;--ink:#2a2118;--mut:#7a6d5e;--ln:#ded5c6;--ac:#2f5d50;--acx:#fff;--warn:#b4531f;--ok:#2f7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1713;--sf:#262019;--ink:#f1e9dc;--mut:#a69883;--ln:#3a3228;--ac:#6fb59f;--acx:#10231d;--warn:#e08a54;--ok:#6fc08a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+header{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--sf);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+h1{font:700 22px Georgia,"Times New Roman",serif;margin:0 14px 0 0}
+.tab{border:0;background:none;padding:10px 14px;border-radius:10px;color:var(--mut);font-weight:600}
+.tab.on{background:var(--ac);color:var(--acx)}
+.badge{background:var(--warn);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
+.sp{flex:1}.who{color:var(--mut);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-right:6px}.dot.on{background:var(--ok)}
+main{padding:14px;max-width:1200px;margin:auto}
+.pos{display:grid;grid-template-columns:1fr 350px;gap:14px}
+@media(max-width:800px){.pos{grid-template-columns:1fr}}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.chip{border:1px solid var(--ln);background:var(--sf);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.item{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 10px;text-align:center}
+.item:active{transform:scale(.97)}.item .e{font-size:34px}.item b{display:block;margin-top:4px}.item span{color:var(--mut)}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.cart{position:sticky;top:10px;align-self:start}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.line small{display:block;color:var(--mut)}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--ln);background:var(--bg)}
+.tot{display:flex;justify-content:space-between;font:700 22px Georgia,serif;margin:10px 0}
+.btn{border:0;border-radius:12px;padding:13px;background:var(--ac);color:var(--acx);font-weight:700;width:100%}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
+.btn.sm{width:auto;padding:7px 12px;font-size:14px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.ord{border:1px solid var(--ln);border-left:5px solid var(--warn);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--bg)}
+.ord.p{border-left-color:#c9a227}.ord.r{border-left-color:var(--ok)}
+.ord h4{margin:0 0 4px;display:flex;justify-content:space-between}
+.ord ul{margin:4px 0 8px;padding-left:18px}
+.kds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.kds .ord{font-size:20px;padding:14px}.kds h4{font-size:22px}
+.mod{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.mod .panel{width:min(440px,100%);max-height:90vh;overflow:auto}
+label.opt{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}
+input,select{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox],input[type=radio]{width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}.stats b{display:block;font:700 24px Georgia,serif}
+.mut{color:var(--mut)}.void{opacity:.5;text-decoration:line-through}.err{color:var(--warn);min-height:1.4em}
+.login{max-width:340px;margin:12vh auto;padding:0 14px}.login h1{font-size:30px;margin-bottom:14px}.login input{margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--warn);color:#fff}
+pre{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px;overflow:auto;font:13px/1.35 monospace;margin:6px 0}
+#slipPrint{display:none}
+@media print{body>*:not(#slipPrint){display:none!important}#slipPrint{display:block;width:72mm;color:#000;background:#fff}#slipPrint pre{border:0;background:#fff;color:#000;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <h1>Brew POS</h1>
+  <form id="loginForm">
+    <input id="lu" placeholder="Username" autocomplete="username" autocapitalize="none" required>
+    <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+    <div class="err" id="le"></div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1 id="shop">Brew POS</h1>
+    <span id="tabs"></span>
+    <span class="sp"></span>
+    <span class="who"><span class="dot" id="dot" title="Live connection"></span><span id="who"></span></span>
+    <button class="tab" onclick="pwModal(false)">Password</button>
+    <button class="tab" onclick="logout()">Log out</button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="slipPrint"></div>
+
+<script>
+// ---------- pure helpers (also exercised by a Node test) ----------
+// ---- pure ----
+const cents = v => Math.round(Number(v) * 100);
+const E = n => '€' + Number(n).toFixed(2);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** Mirrors the server's PricingCalculator in whole cents. The server is the authority; this is for display and the cash screen. */
+function calc(lines, disc, couponValue, redeem, tipPct, tipAmt) {
+  const sub = lines.reduce((s, l) => s + l.uc * l.qty, 0);
+  const pd = Math.round(sub * disc / 100);
+  const after = sub - pd;
+  const coupon = redeem ? Math.min(cents(couponValue), after) : 0;
+  const total = after - coupon;
+  const tip = tipAmt > 0 ? cents(tipAmt) : Math.round(total * (tipPct || 0) / 100);
+  return {sub: sub/100, pd: pd/100, coupon: coupon/100, total: total/100, tip: tip/100, toPay: (total + tip)/100};
+}
+// ---- end pure ----
+
+// ---------- state ----------
+const $ = s => document.querySelector(s);
+const TABS = {OWNER:['pos','orders','menu','sales','shift','cust','staff','settings','print'], CASHIER:['pos','orders','menu','shift','cust'], BARISTA:['orders']};
+const TL = {pos:'Cashier', orders:'Orders', menu:'Menu', sales:'Sales', shift:'Shift', cust:'Customers', staff:'Staff', settings:'Settings', print:'Printers'};
+let me = null, cfg = {shopName:'Brew POS', pointsPerCoupon:50, couponValue:5, shiftsRequired:false}, shift = null;
+let menu = [], groups = {}, sizes = [], queue = [];
+let tab = 'pos', cat = 'All', cart = [];
+let otype = 'DINE_IN', tbl = '', note = '', disc = 0, tipP = 0, tipX = 0, cust = null, redeem = false, rp = true, tk = true, busy = false;
+let kds = false, stn = 'ALL', es = null, ac = null;
+let range = {from: today(), to: today()};
+
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function cookie(n) { const m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : null; }
+const lab = o => o.type === 'TAKEAWAY' ? '🥡 ' + esc(o.tableOrName || 'Takeaway') : 'Table ' + esc(o.tableOrName || '–');
+const hhmm = iso => new Date(iso).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+
+function toast(m, bad) {
+  const t = $('#toast') || Object.assign(document.body.appendChild(document.createElement('div')), {id:'toast'});
+  t.textContent = m; t.className = 'on' + (bad ? ' bad' : '');
+  clearTimeout(t._t); t._t = setTimeout(() => t.className = '', bad ? 4500 : 2600);
+}
+async function act(fn) { try { await fn(); } catch (e) { toast(e.message, true); } }
+
+async function api(path, o = {}) {
+  const init = {method: o.method || 'GET', credentials: 'same-origin', headers: {}};
+  if (o.json !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(o.json); }
+  if (o.form) { init.headers['Content-Type'] = 'application/x-www-form-urlencoded'; init.body = new URLSearchParams(o.form); }
+  if (init.method !== 'GET') { const t = cookie('XSRF-TOKEN'); if (t) init.headers['X-XSRF-TOKEN'] = t; }
+  const r = await fetch(path, init);
+  if (r.status === 401 && path !== '/api/auth/login') { showLogin(); throw new Error('Please log in again'); }
+  const ct = r.headers.get('content-type') || '';
+  const body = r.status === 204 ? null : ct.includes('json') ? await r.json() : await r.text();
+  if (r.status === 403 && body && body.code === 'PASSWORD_CHANGE_REQUIRED') { if (!$('#mod')) pwModal(true, enter); throw new Error(body.message); }
+  if (!r.ok) throw new Error(body && body.message ? body.message : 'Request failed (' + r.status + ')');
+  return body;
+}
+
+// ---------- login / boot ----------
+function showLogin() {
+  if (es) { es.close(); es = null; }
+  $('#app').hidden = true; $('#login').hidden = false; closeModal();
+  me = null; $('#lp').value = ''; $('#lu').focus();
+}
+$('#loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault(); $('#le').textContent = '';
+  try {
+    me = await api('/api/auth/login', {method:'POST', form:{username: $('#lu').value.trim(), password: $('#lp').value}});
+    await enter();
+  } catch (e) { $('#le').textContent = e.message; }
+});
+async function logout() { await act(async () => { await api('/api/auth/logout', {method:'POST'}); location.reload(); }); }
+
+async function boot() {
+  try { me = await api('/api/auth/me'); } catch (e) { return showLogin(); }
+  await enter();
+}
+async function enter() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  cfg = await api('/api/auth/config');
+  document.title = cfg.shopName; $('#shop').textContent = cfg.shopName;
+  $('#who').textContent = me.displayName + ' (' + me.role.toLowerCase() + ')';
+  // The server refuses everything except changing the password until it is changed, so do that first.
+  if (me.mustChangePassword) { pwModal(true, enter); return; }
+  await Promise.all([loadMenu(), loadQueue()]);
+  shift = me.role === 'BARISTA' ? null : await api('/api/shifts/current');
+  tab = TABS[me.role][0]; cart = []; kds = false;
+  connectEvents(); render();
+}
+async function loadMenu() {
+  const [m, g, s] = await Promise.all([api('/api/menu'), api('/api/menu/option-groups'), api('/api/menu/sizes')]);
+  menu = m; sizes = s; groups = {}; g.forEach(x => groups[x.code] = x);
+}
+async function loadQueue() { queue = await api('/api/orders/queue'); }
+
+// ---------- live events ----------
+function connectEvents() {
+  if (es) es.close();
+  es = new EventSource('/api/events');
+  es.onopen = () => { $('#dot').classList.add('on'); act(async () => { await loadQueue(); if (tab === 'orders') render(); }); };
+  es.onerror = () => $('#dot').classList.remove('on');
+  es.addEventListener('menu', () => act(async () => {
+    await loadMenu();
+    const f = document.activeElement, typing = f && ['INPUT','SELECT','TEXTAREA'].includes(f.tagName);
+    if ((tab === 'pos' || tab === 'menu') && !typing && !$('#mod')) render();   // never steal focus from someone typing
+  }));
+  es.addEventListener('order', ev => {
+    const o = JSON.parse(ev.data);
+    const open = ['NEW','PREPARING','READY'].includes(o.status);
+    const i = queue.findIndex(x => x.number === o.number);
+    if (open) { if (i >= 0) queue[i] = o; else { queue.push(o); queue.sort((a,b) => a.number - b.number); if (o.status === 'NEW') beep(); } }
+    else if (i >= 0) queue.splice(i, 1);
+    if (tab === 'orders') render(); else badge();
+  });
+}
+function beep() {
+  if (!kds) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain();
+    o.connect(g); g.connect(ac.destination); o.frequency.value = 880; g.gain.value = .2; o.start(); o.stop(ac.currentTime + .3); } catch (e) {}
+}
+setInterval(() => { if (me && tab === 'orders') render(); }, 20000);   // refresh the waiting-minutes
+
+// ---------- shell ----------
+function badge() { const n = queue.filter(o => o.status === 'NEW').length, b = $('#nb'); if (b) { b.hidden = !n; b.textContent = n; } }
+function render() {
+  if (!me) return;
+  $('#tabs').innerHTML = TABS[me.role].map(t => `<button class="tab ${t===tab?'on':''}" onclick="go('${t}')">${TL[t]}${t==='orders'?'<span class="badge" id="nb" hidden>0</span>':''}</button>`).join('');
+  badge();
+  const views = {pos: vPos, orders: vOrders, menu: vMenu, sales: vSales, shift: vShift, cust: vCust, staff: vStaff, settings: vSettings, print: vPrint};
+  const html = views[tab]();
+  const shown = tab;
+  if (html instanceof Promise) html.then(h => { if (shown === tab) $('#main').innerHTML = h; }).catch(e => toast(e.message, true));
+  else $('#main').innerHTML = html;
+}
+function go(t) {
+  tab = t; kds = false; if (document.fullscreenElement) document.exitFullscreen(); render();
+  if (t === 'pos' && cfg.shiftsRequired && me.role !== 'BARISTA') act(async () => { shift = await api('/api/shifts/current'); if (tab === 'pos') render(); });
+}
+
+// ---------- modals ----------
+function modal(html) { closeModal(); const d = document.createElement('div'); d.className = 'mod'; d.id = 'mod'; d.innerHTML = '<div class="panel">' + html + '</div>'; document.body.appendChild(d); return d; }
+function closeModal() { const m = $('#mod'); if (m) m.remove(); }
+
+function pwModal(forced, then) {
+  modal(`<b>${forced ? 'Choose your own password to continue' : 'Change password'}</b>
+   <input id="p0" type="password" placeholder="Current password" autocomplete="current-password" style="margin-top:10px">
+   <input id="p1" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" style="margin-top:8px">
+   <input id="p2" type="password" placeholder="Repeat new password" autocomplete="new-password" style="margin-top:8px">
+   <div class="err" id="pe"></div>
+   <div class="row">${forced ? '' : '<button class="btn sec" onclick="closeModal()">Cancel</button>'}<button class="btn" id="pok">Save</button></div>`);
+  $('#pok').onclick = async () => {
+    if ($('#p1').value !== $('#p2').value) { $('#pe').textContent = 'The two new passwords differ'; return; }
+    try { me = await api('/api/auth/change-password', {method:'POST', json:{currentPassword: $('#p0').value, newPassword: $('#p1').value}}); closeModal(); toast('Password changed'); if (then) await then(); }
+    catch (e) { $('#pe').textContent = e.message; }
+  };
+}
+
+// ---------- cashier ----------
+function vPos() {
+  const cats = ['All', ...new Set(menu.map(i => i.category))];
+  const items = menu.filter(i => cat === 'All' || i.category === cat);
+  const r = calc(cart, disc, cfg.couponValue, redeem, tipP, tipX);
+  const has = cart.length > 0;
+  const noShift = cfg.shiftsRequired && !shift;
+  return `<div class="pos"><div>${noShift ? '<div class="panel" style="margin-bottom:10px;border-color:var(--warn)">No shift is open. Open one in the <b>Shift</b> tab before taking orders.</div>' : ''}<div class="cats">${cats.map(c => `<button class="chip ${c===cat?'on':''}" onclick="cat=this.dataset.c;render()" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="grid">${items.map(i => `<button class="item" ${i.available?'':'disabled'} onclick="tap(${i.id})"><div class="e">${esc(i.emoji||'🍽️')}</div><b>${esc(i.name)}</b><span>${i.available ? E(i.basePrice) : 'sold out'}</span>${stockTag(i)}</button>`).join('')}</div></div>
+  <div class="panel cart"><b>Current order</b>
+  ${has ? cart.map((l,k) => `<div class="line"><div>${esc(l.name)}<small>${esc([...l.optionNames, l.special ? '✎ ' + l.special : ''].filter(Boolean).join(', '))}</small></div><div class="q"><button onclick="qty(${k},-1)">−</button>${l.qty}<button onclick="qty(${k},1)">+</button></div></div>`).join('') : '<p class="mut">Tap an item to start an order.</p>'}
+  <div class="row">${[['DINE_IN','Dine-in'],['TAKEAWAY','Takeaway']].map(t => `<button class="chip ${otype===t[0]?'on':''}" style="flex:1" onclick="otype='${t[0]}';tbl='';render()">${t[1]}</button>`).join('')}</div>
+  <input placeholder="${otype==='DINE_IN'?'Table number':'Customer name'}" value="${esc(tbl)}" oninput="tbl=this.value" style="margin-top:8px">
+  <input placeholder="Order note (optional)" value="${esc(note)}" oninput="note=this.value" style="margin-top:8px">
+  ${custBlock()}
+  <div class="row">${[0,10,20].map(d => `<button class="chip ${d===disc?'on':''}" style="flex:1" onclick="disc=${d};render()">${d?d+'% off':'No discount'}</button>`).join('')}</div>
+  <div class="row">${[0,5,10,15].map(p => `<button class="chip ${tipP===p&&!tipX?'on':''}" onclick="tipP=${p};tipX=0;render()">${p?p+'% tip':'No tip'}</button>`).join('')}<input type="number" step="0.1" min="0" placeholder="Custom tip €" value="${tipX||''}" onchange="tipX=+this.value||0;tipP=0;render()" style="flex:1;min-width:90px"></div>
+  <label class="mut" style="display:block;margin-top:8px"><input type="checkbox" ${tk?'checked':''} onchange="tk=this.checked"> Print barista/kitchen tickets</label>
+  <label class="mut" style="display:block"><input type="checkbox" ${rp?'checked':''} onchange="rp=this.checked"> Print customer receipt</label>
+  ${r.coupon ? `<div class="row mut" style="justify-content:space-between"><span>Loyalty coupon</span><span>−${E(r.coupon)}</span></div>` : ''}
+  <div class="tot"><span>${r.tip ? 'To pay' : 'Total'}</span><span>${E(r.toPay)}</span></div>
+  <div class="row"><button class="btn" ${has&&!busy&&!noShift?'':'disabled'} onclick="payCash()">Cash</button><button class="btn" ${has&&!busy&&!noShift?'':'disabled'} onclick="submit('CARD')">Card</button></div>
+  <div class="row"><button class="btn sec" onclick="clearCart()">Clear</button></div></div></div>`;
+}
+const stockTag = i => i.stockQuantity == null || !i.available ? '' :
+  `<small style="display:block;${i.stockQuantity <= i.lowStockThreshold ? 'color:var(--warn);font-weight:700' : 'color:var(--mut)'}">${i.stockQuantity} left</small>`;
+function clearCart() { cart = []; tbl = ''; note = ''; disc = 0; tipP = 0; tipX = 0; cust = null; redeem = false; render(); }
+function custBlock() {
+  if (cust) return `<div class="panel" style="margin-top:8px;padding:10px;background:var(--bg)"><b>${esc(cust.name)}</b> <span class="mut">· ${esc(cust.tier.toLowerCase())} · ${cust.points} pts</span>
+   <div class="row"><button class="chip ${redeem?'on':''}" ${cust.canRedeemCoupon?'':'disabled'} onclick="redeem=!redeem;render()">${redeem ? 'Coupon applied' : 'Redeem ' + cfg.pointsPerCoupon + ' pts → ' + E(cfg.couponValue) + ' off'}</button><button class="chip" onclick="cust=null;redeem=false;render()">Clear</button></div></div>`;
+  return `<div class="row"><input id="cp" inputmode="tel" placeholder="Customer phone (loyalty)" style="flex:1"><button class="chip" onclick="act(findCust)">Find</button></div><input id="cn" placeholder="Name (for new customers)" style="margin-top:6px">`;
+}
+async function findCust() {
+  cust = await api('/api/customers', {method:'POST', json:{phone: $('#cp').value, name: $('#cn').value}});
+  redeem = false; toast('Welcome, ' + cust.name); render();
+}
+function tap(id) {
+  const it = menu.find(i => i.id === id), g = it.optionGroupCode ? groups[it.optionGroupCode] : null;
+  if (!it.sizeable && !g) return addLine(it, null, [], '');
+  const d = modal(`<b>${esc(it.name)}</b><input id="sr" placeholder="Special request (optional)" style="margin:8px 0">
+   ${it.sizeable ? sizes.map(s => `<label class="opt"><span><input type="radio" name="sz" value="${s.name}" ${s.name==='MEDIUM'?'checked':''}> ${esc(s.name[0] + s.name.slice(1).toLowerCase())} <span class="mut">${esc(s.volume)}</span></span><span>${E(it.basePrice + s.priceDelta)}</span></label>`).join('') : ''}
+   ${g ? g.options.map(o => `<label class="opt"><span><input type="checkbox" value="${o.id}"> ${esc(o.name)}</span><span class="mut">${o.price ? '+' + E(o.price) : 'free'}</span></label>`).join('') : ''}
+   <div class="row"><button class="btn sec" onclick="closeModal()">Cancel</button><button class="btn" id="ok">Add to order</button></div>`);
+  $('#ok').onclick = () => {
+    const sel = [...d.querySelectorAll('input[type=checkbox]:checked')].map(x => g.options.find(o => o.id === +x.value));
+    const r = d.querySelector('input[type=radio]:checked');
+    const sz = r ? sizes.find(s => s.name === r.value) : null, sr = $('#sr').value.trim();
+    closeModal(); addLine(it, sz, sel, sr);
+  };
+}
+function addLine(it, sz, opts, special) {
+  const uc = cents(it.basePrice) + (sz ? cents(sz.priceDelta) : 0) + opts.reduce((s, o) => s + cents(o.price), 0);
+  const key = [it.id, sz ? sz.name : '', opts.map(o => o.id).sort().join('.'), special].join('|');
+  const ex = cart.find(l => l.key === key);
+  if (ex) ex.qty++;
+  else cart.push({key, itemId: it.id, name: it.name + (sz ? ' (' + sz.code + ')' : ''), size: sz ? sz.name : null,
+    optionIds: opts.map(o => o.id), optionNames: opts.map(o => o.name), special, qty: 1, uc});
+  render();
+}
+function qty(k, d) { cart[k].qty += d; if (cart[k].qty < 1) cart.splice(k, 1); render(); }
+
+function payCash() {
+  const r = calc(cart, disc, cfg.couponValue, redeem, tipP, tipX), t = r.toPay;
+  const quick = [...new Set([t, Math.ceil(t), Math.ceil(t/5)*5, Math.ceil(t/10)*10, Math.ceil(t/20)*20, 50].filter(x => x >= t))].slice(0, 5);
+  modal(`<b>Cash payment</b><div class="tot"><span>Due</span><span>${E(t)}</span></div>
+   <div class="row">${quick.map(x => `<button class="chip" onclick="$('#rcv').value='${x.toFixed(2)}';chg(${t})">${x===t?'Exact':E(x)}</button>`).join('')}</div>
+   <input id="rcv" type="number" step="0.01" placeholder="Amount received" oninput="chg(${t})" style="margin-top:8px">
+   <div class="tot"><span>Change</span><span id="chg">—</span></div>
+   <div class="row"><button class="btn sec" onclick="closeModal()">Cancel</button><button class="btn" id="ok">Complete sale</button></div>`);
+  $('#ok').onclick = () => { const v = +$('#rcv').value; if (cents(v) < cents(t)) { $('#chg').textContent = 'Not enough'; return; } submit('CASH', v); };
+}
+function chg(t) { const v = +$('#rcv').value; $('#chg').textContent = cents(v) >= cents(t) ? E((cents(v) - cents(t)) / 100) : '—'; }
+
+async function submit(pay, received) {
+  if (busy || !cart.length) return;
+  busy = true; closeModal();
+  try {
+    const o = await api('/api/orders', {method:'POST', json:{
+      type: otype, tableOrName: tbl, note, discountPercent: disc,
+      tipPercent: tipX ? null : tipP, tipAmount: tipX || null,
+      customerPhone: cust ? cust.phone : null, customerName: cust ? cust.name : null, redeemCoupon: redeem,
+      paymentMethod: pay, cashReceived: received == null ? null : received, printReceipt: rp, printTickets: tk,
+      lines: cart.map(l => ({menuItemId: l.itemId, size: l.size, optionIds: l.optionIds, specialRequest: l.special || null, quantity: l.qty}))}});
+    clearCart();
+    if (o.changeGiven != null && o.changeGiven > 0) modal(`<b>Order #${o.number} paid</b><div class="tot"><span>Change due</span><span>${E(o.changeGiven)}</span></div><button class="btn" onclick="closeModal()">OK</button>`);
+    else toast('Order #' + o.number + ' · ' + E(o.toPay) + ' · sent to the queue');
+  } catch (e) { toast(e.message, true); }
+  finally { busy = false; if (tab === 'pos') render(); }
+}
+
+// ---------- orders / barista screen ----------
+function linesFor(o) { return stn === 'ALL' ? o.lines : o.lines.filter(l => l.station === stn); }
+function orderCard(o, big) {
+  const ls = linesFor(o), mins = Math.floor((Date.now() - new Date(o.createdAt)) / 60000);
+  const next = {NEW:'Start preparing', PREPARING:'Mark ready', READY:'Hand over'}[o.status];
+  const canSlip = me.role !== 'BARISTA';
+  return `<div class="ord ${o.status==='PREPARING'?'p':o.status==='READY'?'r':''}" style="${big&&mins>=5&&o.status!=='READY'?'outline:3px solid var(--warn)':''}">
+   <h4><span>#${o.number} ${lab(o)}</span><span class="mut">${big ? mins + ' min' : hhmm(o.createdAt)}</span></h4>
+   ${o.note ? `<div class="mut">📝 ${esc(o.note)}</div>` : ''}
+   <ul>${ls.map(l => `<li>${l.quantity}× ${esc(l.name)}${l.extras.length ? ` <span class="mut">(${esc(l.extras.join(', '))})</span>` : ''}${l.specialRequest ? ` <b>✎ ${esc(l.specialRequest)}</b>` : ''}</li>`).join('')}</ul>
+   <div class="row"><button class="btn" onclick="act(()=>adv(${o.number}))">${next}</button>${!big && canSlip ? `<button class="btn sec sm" title="Show / reprint slips" onclick="act(()=>slips(${o.number}))">🧾</button>` : ''}</div></div>`;
+}
+function vOrders() {
+  if (kds) {
+    const q = queue.filter(o => o.status !== 'READY' && linesFor(o).length).sort((a,b) => a.number - b.number);
+    return `<div class="row" style="margin:0 0 10px"><button class="btn sec sm" onclick="toggleKds()">Exit ${stn==='ALL'?'':stn.toLowerCase()+' '}screen</button></div><div class="kds">${q.map(o => orderCard(o, true)).join('') || '<p class="mut">No open orders.</p>'}</div>`;
+  }
+  const col = (s, t) => `<div class="panel"><b>${t}</b><div style="margin-top:10px">${queue.filter(o => o.status === s).map(o => orderCard(o, false)).join('') || '<span class="mut">No orders.</span>'}</div></div>`;
+  return `<div class="row" style="margin:0 0 10px">${[['BARISTA','Barista screen'],['KITCHEN','Kitchen screen'],['ALL','All items screen']].map(s => `<button class="btn sm" onclick="stn='${s[0]}';toggleKds()">${s[1]}</button>`).join('')}</div>
+  <div class="cols">${col('NEW','New')}${col('PREPARING','Preparing')}${col('READY','Ready')}</div>`;
+}
+function toggleKds() {
+  kds = !kds;
+  try { if (kds) document.documentElement.requestFullscreen?.().catch(() => {}); else { stn = 'ALL'; if (document.fullscreenElement) document.exitFullscreen(); } } catch (e) {}
+  beep(); render();
+}
+async function adv(n) { const o = await api('/api/orders/' + n + '/advance', {method:'POST'}); const i = queue.findIndex(x => x.number === n);
+  if (o.status === 'DONE') { if (i >= 0) queue.splice(i, 1); } else if (i >= 0) queue[i] = o; render(); }
+
+async function slips(n) {
+  const canReceipt = me.role !== 'BARISTA';
+  const [rc, tk2] = await Promise.all([canReceipt ? api('/api/orders/' + n + '/receipt') : '', api('/api/orders/' + n + '/tickets')]);
+  window._slip = [rc, ...tk2.map(t => t.text)].filter(Boolean);
+  modal(`<b>Order #${n}</b>${window._slip.map(t => `<pre>${esc(t)}</pre>`).join('')}
+   <div class="row"><button class="btn" onclick="act(()=>reprint(${n}))">Send to printers</button><button class="btn sec" onclick="browserPrint()">Print in browser</button><button class="btn sec" onclick="closeModal()">Close</button></div>`);
+}
+async function reprint(n) { await api('/api/orders/' + n + '/print?what=all', {method:'POST'}); toast('Sent to the printers'); closeModal(); }
+function browserPrint() { $('#slipPrint').innerHTML = window._slip.map(t => `<pre>${esc(t)}</pre>`).join(''); window.print(); }
+
+// ---------- menu ----------
+function vMenu() {
+  const owner = me.role === 'OWNER';
+  const low = menu.filter(i => i.stockQuantity != null && i.stockQuantity <= i.lowStockThreshold);
+  return `${low.length ? `<div class="panel" style="margin-bottom:14px;border-color:var(--warn)"><b>Running low</b><p style="margin:6px 0 0">${low.map(i => esc(i.name) + ' (' + i.stockQuantity + ' left)').join(' · ')}</p></div>` : ''}
+  <div class="panel"><table><tr><th>Item</th><th>Category</th><th>Price</th><th title="Leave empty if you do not count this item">Stock · warn at</th><th>On sale</th>${owner ? '<th></th>' : ''}</tr>
+  ${menu.map(i => `<tr><td>${esc(i.emoji||'')} ${esc(i.name)}<br><small class="mut">${i.station.toLowerCase()}${i.sizeable?' · sizes':''}${i.optionGroupCode?' · '+esc(i.optionGroupCode):''}</small></td><td>${esc(i.category)}</td>
+   <td style="width:100px">${owner ? `<input type="number" step="0.1" min="0" value="${i.basePrice}" onchange="act(()=>setPrice(${i.id},this.value))">` : E(i.basePrice)}</td>
+   <td style="width:160px"><div class="row" style="margin:0;flex-wrap:nowrap"><input type="number" min="0" id="sq${i.id}" placeholder="not counted" value="${i.stockQuantity == null ? '' : i.stockQuantity}" onchange="act(()=>setStock(${i.id}))"><input type="number" min="0" id="st${i.id}" title="Warn when this many or fewer are left" value="${i.lowStockThreshold}" onchange="act(()=>setStock(${i.id}))" style="max-width:62px"></div></td>
+   <td><input type="checkbox" ${i.available?'checked':''} onchange="act(()=>setAvail(${i.id},this.checked))"></td>
+   ${owner ? `<td><button class="chip" onclick="act(()=>delItem(${i.id}))">✕</button></td>` : ''}</tr>`).join('')}</table>
+  ${owner ? `<h4>Add item</h4><div class="row"><input id="nn" placeholder="Name" style="flex:2"><input id="nc" placeholder="Category" style="flex:1"><input id="np" type="number" step="0.1" min="0" placeholder="Price" style="flex:1">
+   <select id="ns" style="flex:1"><option value="BARISTA">Barista</option><option value="KITCHEN">Kitchen</option></select>
+   <select id="ng" style="flex:1"><option value="">No extras</option>${Object.values(groups).map(g => `<option value="${esc(g.code)}">${esc(g.name)}</option>`).join('')}</select>
+   <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="nz"> Sizes</label><button class="btn sm" onclick="act(newItem)">Add</button></div>` : ''}</div>`;
+}
+const itemBody = (i, over) => Object.assign({name:i.name, category:i.category, basePrice:i.basePrice, emoji:i.emoji, station:i.station, sizeable:i.sizeable, optionGroupCode:i.optionGroupCode, available:i.available}, over);
+async function setPrice(id, v) { const i = menu.find(x => x.id === id); Object.assign(i, await api('/api/menu/' + id, {method:'PUT', json:itemBody(i, {basePrice:+v})})); toast('Price saved'); }
+async function setStock(id) {
+  const q = $('#sq' + id).value.trim(), t = $('#st' + id).value.trim(), i = menu.find(x => x.id === id);
+  const whole = v => Math.max(0, Math.floor(+v));
+  Object.assign(i, await api('/api/menu/' + id + '/stock', {method:'PATCH', json:{quantity: q === '' ? null : whole(q), lowStockThreshold: t === '' ? 0 : whole(t)}}));
+  toast(q === '' ? i.name + ': stock is no longer counted' : i.name + ': stock saved'); render();
+}
+async function setAvail(id, v) { const i = menu.find(x => x.id === id); Object.assign(i, await api('/api/menu/' + id + '/availability', {method:'PATCH', json:{available:v}})); }
+async function delItem(id) { if (!confirm('Remove this item from the menu?')) return; await api('/api/menu/' + id, {method:'DELETE'}); menu = menu.filter(i => i.id !== id); render(); }
+async function newItem() {
+  const name = $('#nn').value.trim(), price = +$('#np').value; if (!name || !(price >= 0)) throw new Error('Enter a name and a price');
+  await api('/api/menu', {method:'POST', json:{name, category: $('#nc').value.trim() || 'Other', basePrice: price, emoji:'🍽️', station: $('#ns').value, sizeable: $('#nz').checked, optionGroupCode: $('#ng').value || null, available:true}});
+  await loadMenu(); render();
+}
+
+// ---------- sales (owner) ----------
+async function vSales() {
+  const q = '?from=' + range.from + '&to=' + range.to;
+  const [s, os] = await Promise.all([api('/api/reports/summary' + q), api('/api/reports/orders' + q)]);
+  const mx = Math.max(...s.revenueByHour, 1);
+  return `<div class="row" style="margin:0 0 10px;align-items:center"><input type="date" value="${range.from}" style="width:auto" onchange="range.from=this.value;if(range.to<range.from)range.to=range.from;render()"> to
+   <input type="date" value="${range.to}" style="width:auto" onchange="range.to=this.value;if(range.to<range.from)range.from=range.to;render()">
+   <a class="chip" href="/api/reports/orders.csv${q}" download="orders.csv" style="text-decoration:none;color:inherit">Download CSV</a></div>
+  <div class="stats"><div>Revenue<b>${E(s.revenue)}</b></div><div>Orders<b>${s.orders}</b></div><div>Average order<b>${E(s.averageOrder)}</b></div><div>Cash / card<b style="font-size:18px">${E(s.cash)} / ${E(s.card)}</b></div><div>Discounts given<b>${E(s.discountsGiven)}</b></div><div>Tips<b>${E(s.tips)}</b></div>${s.vat > 0 ? `<div>VAT included<b>${E(s.vat)}</b></div>` : ''}<div>Voided<b>${s.voided}</b></div></div>
+  <div class="panel" style="margin-bottom:14px"><b>Sales by hour</b><div style="display:flex;align-items:flex-end;gap:3px;height:100px;margin-top:10px">${s.revenueByHour.slice(6,23).map((h,i) => `<div style="flex:1;text-align:center" title="${E(h)}"><div style="height:${Math.round(h/mx*70)}px;background:var(--ac);border-radius:4px 4px 0 0"></div><small class="mut">${i+6}</small></div>`).join('')}</div></div>
+  <div class="panel" style="margin-bottom:14px"><b>Best sellers</b><table>${s.bestSellers.map(t => `<tr><td>${esc(t.name)}</td><td>${t.sold} sold</td></tr>`).join('') || '<tr><td class="mut">No sales in this period.</td></tr>'}</table></div>
+  <div class="panel"><b>Orders</b><table>${os.map(o => `<tr class="${o.status==='VOIDED'?'void':''}"><td>#${o.number}</td><td>${hhmm(o.createdAt)}</td><td>${lab(o)}</td><td>${E(o.total)}</td><td>${o.paymentMethod.toLowerCase()}</td><td class="mut">${esc(o.createdBy||'')}</td>
+   <td>${o.status==='VOIDED' ? '' : `<button class="chip" onclick="act(()=>voidOrder(${o.number}))">Void</button> `}<button class="chip" onclick="act(()=>slips(${o.number}))">🧾</button></td></tr>`).join('') || '<tr><td class="mut">No orders.</td></tr>'}</table></div>`;
+}
+async function voidOrder(n) { if (!confirm('Void order #' + n + '? It is removed from sales and any loyalty points are reversed.')) return; await api('/api/orders/' + n + '/void', {method:'POST'}); toast('Order #' + n + ' voided'); render(); }
+
+// ---------- shift (cash drawer) ----------
+const dt = iso => new Date(iso).toLocaleString('en-GB', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + E(Math.abs(n));
+async function vShift() {
+  shift = await api('/api/shifts/current');
+  const owner = me.role === 'OWNER', hist = owner ? await api('/api/shifts') : [];
+  const state = shift
+    ? `<b>Shift open</b> <span class="mut">since ${dt(shift.openedAt)} by ${esc(shift.openedBy)} · started with ${E(shift.openingFloat)}</span>
+       ${owner ? `<p class="mut" style="margin:8px 0">Cash taken so far ${E(shift.cashSales)} · should be in the drawer ${E(shift.expectedCash)}</p>` : ''}
+       <h4>Close the shift</h4><p class="mut" style="margin:0 0 8px">Count all the cash in the drawer, notes and coins, and enter the total.</p>
+       <div class="row"><input id="sc" type="number" step="0.01" min="0" placeholder="Cash counted €" style="flex:1"><input id="sx" placeholder="Note (optional)" maxlength="200" style="flex:2"></div>
+       <div class="row"><button class="btn" onclick="act(closeShift)">Close shift</button></div>`
+    : `<b>No shift open</b>
+       <p class="mut" style="margin:6px 0 8px">Open a shift when you start the day: enter the cash already in the drawer.${cfg.shiftsRequired ? ' Orders cannot be taken without one.' : ''}</p>
+       <div class="row"><input id="sf" type="number" step="0.01" min="0" placeholder="Cash in drawer €" style="flex:1"><button class="btn" style="flex:1" onclick="act(openShift)">Open shift</button></div>`;
+  return `<div class="panel">${state}</div>` + (owner ? `<div class="panel" style="margin-top:14px"><b>Recent shifts</b><table>
+   <tr><th>Opened</th><th>By</th><th>Start</th><th>Cash taken</th><th>Expected</th><th>Counted</th><th>Difference</th></tr>
+   ${hist.map(h => `<tr><td>${dt(h.openedAt)}${h.closedAt ? '<br><small class="mut">closed ' + dt(h.closedAt) + '</small>' : '<br><small class="mut">still open</small>'}</td><td>${esc(h.openedBy)}</td><td>${E(h.openingFloat)}</td>
+     <td>${h.closedAt ? E(h.cashSales) : '–'}</td><td>${h.closedAt ? E(h.expectedCash) : '–'}</td><td>${h.closedAt ? E(h.countedCash) : '–'}</td>
+     <td style="${h.variance < 0 ? 'color:var(--warn);font-weight:700' : ''}">${h.closedAt ? sgn(h.variance) : ''}${h.note ? '<br><small class="mut">' + esc(h.note) + '</small>' : ''}</td></tr>`).join('') || '<tr><td class="mut">No shifts yet.</td></tr>'}</table></div>` : '');
+}
+async function openShift() {
+  const raw = $('#sf').value; if (raw === '' || +raw < 0) throw new Error('Enter the cash that is in the drawer to start with');
+  shift = await api('/api/shifts/open', {method:'POST', json:{openingFloat:+raw}}); toast('Shift opened'); render();
+}
+async function closeShift() {
+  const raw = $('#sc').value; if (raw === '' || +raw < 0) throw new Error('Count the cash in the drawer and enter the total');
+  if (!confirm('Close the shift with ' + E(+raw) + ' counted?')) return;
+  const s = await api('/api/shifts/close', {method:'POST', json:{countedCash:+raw, note:$('#sx').value}}); shift = null;
+  modal(`<b>Shift closed</b>${s.expectedCash == null
+    ? `<p>Counted ${E(s.countedCash)}. The owner can see how this compares with the sales.</p>`
+    : `<table><tr><td>Expected in drawer</td><td>${E(s.expectedCash)}</td></tr><tr><td>Counted</td><td>${E(s.countedCash)}</td></tr><tr><td><b>Difference</b></td><td style="${s.variance < 0 ? 'color:var(--warn);' : ''}font-weight:700">${sgn(s.variance)}</td></tr></table>`}
+   <button class="btn" onclick="closeModal()">OK</button>`);
+  render();
+}
+
+// ---------- settings (owner) ----------
+async function vSettings() {
+  const s = await api('/api/settings');
+  const f = (id, label, v, extra = '') => `<label class="mut" style="display:block;margin-top:10px">${label}</label><input id="${id}" value="${esc(v == null ? '' : v)}" ${extra}>`;
+  return `<div class="panel" style="max-width:560px"><b>Shop details on receipts</b>
+   ${f('ss1', 'Shop name', s.shopName, 'maxlength="100"')}${f('ss2', 'Address', s.address, 'maxlength="200"')}${f('ss3', 'Phone', s.phone, 'maxlength="40"')}
+   ${f('ss4', 'VAT number', s.vatNumber, 'maxlength="40"')}${f('ss5', 'VAT rate in % (0 = do not show VAT)', s.vatRate, 'type="number" step="0.01" min="0" max="100"')}
+   ${f('ss6', 'Message at the bottom of the receipt', s.receiptFooter, 'maxlength="200"')}
+   <div class="row"><button class="btn" onclick="act(saveSettings)">Save</button></div>
+   <p class="mut">Menu prices are treated as VAT-inclusive: the receipt shows how much of the total is VAT. Each sale keeps the rate that applied when it was made. These are ordinary receipts, not fiscal receipts: check your local tax rules.</p></div>`;
+}
+async function saveSettings() {
+  const raw = $('#ss5').value.trim(), rate = raw === '' ? 0 : +raw;
+  if (!(rate >= 0 && rate <= 100)) throw new Error('The VAT rate must be between 0 and 100');
+  const s = await api('/api/settings', {method:'PUT', json:{shopName: $('#ss1').value, address: $('#ss2').value, phone: $('#ss3').value, vatNumber: $('#ss4').value, vatRate: rate, receiptFooter: $('#ss6').value}});
+  cfg.shopName = s.shopName; document.title = s.shopName; $('#shop').textContent = s.shopName; toast('Saved');
+}
+
+// ---------- customers ----------
+async function vCust() {
+  const cs = await api('/api/customers');
+  return `<div class="panel" style="margin-bottom:14px"><b>Loyalty program</b><p class="mut" style="margin:6px 0 0">Points per €1 spent depend on tier (member 1, silver 1.5, gold 2). ${cfg.pointsPerCoupon} points = ${E(cfg.couponValue)} coupon. Add a customer by typing a phone number at the cashier.</p></div>
+  <div class="panel"><table><tr><th>Customer</th><th>Tier</th><th>Points</th><th>Spent</th><th>Visits</th></tr>${cs.map(c => `<tr><td>${esc(c.name)}<br><small class="mut">${esc(c.phone)}</small></td><td>${esc(c.tier.toLowerCase())}</td><td>${c.points}</td><td>${E(c.totalSpent)}</td><td>${c.visits}</td></tr>`).join('') || '<tr><td class="mut">No customers yet.</td></tr>'}</table></div>`;
+}
+
+// ---------- staff (owner) ----------
+async function vStaff() {
+  const st = staffCache = await api('/api/staff');
+  return `<div class="panel"><table><tr><th>Person</th><th>Role</th><th>Active</th><th></th></tr>${st.map(u => `<tr><td>${esc(u.displayName)}<br><small class="mut">${esc(u.username)}</small></td>
+   <td><select id="r${u.id}" style="width:auto">${['OWNER','CASHIER','BARISTA'].map(r => `<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td>
+   <td><input type="checkbox" id="a${u.id}" ${u.active?'checked':''}></td>
+   <td><button class="chip" onclick="act(()=>saveStaff(${u.id}))">Save</button> <button class="chip" onclick="act(()=>resetPw(${u.id}))">Reset password</button></td></tr>`).join('')}</table>
+  <h4>Add staff member</h4><div class="row"><input id="su" placeholder="Username" autocapitalize="none" style="flex:1"><input id="sn" placeholder="Display name" style="flex:1"><select id="sr2" style="flex:1"><option>CASHIER</option><option>BARISTA</option><option>OWNER</option></select><input id="sp" type="password" placeholder="Temporary password (8+)" style="flex:1" autocomplete="new-password"><button class="btn sm" onclick="act(addStaff)">Add</button></div>
+  <p class="mut">New people and reset passwords must choose their own password at the next login.</p></div>`;
+}
+let staffCache = [];
+async function saveStaff(id) { const u = staffCache.find(x => x.id === id); await api('/api/staff/' + id, {method:'PUT', json:{displayName:u.displayName, role: $('#r'+id).value, active: $('#a'+id).checked}}); toast('Saved'); render(); }
+async function resetPw(id) { const p = prompt('Temporary password (at least 8 characters). They must change it at next login:'); if (!p) return; await api('/api/staff/' + id + '/reset-password', {method:'POST', json:{newPassword:p}}); toast('Password reset'); }
+async function addStaff() { await api('/api/staff', {method:'POST', json:{username: $('#su').value, displayName: $('#sn').value, role: $('#sr2').value, password: $('#sp').value}}); toast('Added'); render(); }
+
+// ---------- printers (owner) ----------
+async function vPrint() {
+  const [pr, failed, pending] = await Promise.all([api('/api/print/printers'), api('/api/print/jobs?status=FAILED'), api('/api/print/jobs?status=PENDING')]);
+  const jobs = (t, js) => `<div class="panel" style="margin-top:14px"><b>${t} (${js.length})</b><table>${js.map(j => `<tr><td>#${j.id}</td><td>${j.orderId ? 'order #' + j.orderId : 'test'}</td><td>${j.target.toLowerCase()}</td><td class="mut">${esc(j.lastError||'')}</td><td><button class="chip" onclick="act(()=>retryJob(${j.id}))">Retry</button></td></tr>`).join('') || '<tr><td class="mut">None</td></tr>'}</table></div>`;
+  return `<div class="panel"><b>Printers</b><table>${pr.map(p => `<tr><td>${p.target.toLowerCase()}</td><td class="mut">${esc(p.driver)}</td></tr>`).join('')}</table>
+  <div class="row"><button class="btn sm" onclick="act(testPrint)">Print test pages</button><button class="btn sec sm" onclick="render()">Refresh</button></div>
+  <p class="mut">Printers are set in application.yml on the server. Jobs are kept and retried automatically, so a printer being off never loses a ticket.</p></div>${jobs('Waiting / retrying', pending)}${jobs('Gave up', failed)}`;
+}
+async function testPrint() { await api('/api/print/test', {method:'POST'}); toast('Test pages queued'); }
+async function retryJob(id) { await api('/api/print/jobs/' + id + '/retry', {method:'POST'}); toast('Queued again'); render(); }
+
+boot();
+</script>
+</body>
+</html>
