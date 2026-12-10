@@ -1,0 +1,14 @@
+BREW POS TABLET 3.0 — OPERATIONS
+
+Extract to a NEW directory. Keep your existing Android Studio and emulator.
+Double-click RUN-APP.cmd. If SDK discovery fails it asks for the SDK path from
+Android Studio > Tools > SDK Manager. Do not reinstall Java or Gradle.
+For a wider display, create a Medium Tablet or Pixel Tablet AVD in Device Manager.
+The app requests landscape orientation, and adapts its product grid to the width.
+APK output: app\build\outputs\apk\debug\app-debug.apk
+README.md: full test checklist. DEFENSE_BG.md: Bulgarian presentation notes.
+VALIDATION.txt: completed checks and remaining Android runtime tests.
+Source archive, not prebuilt APK. No backend needed for demo mode.
+New navigation: Kitchen, Tables, Dashboard (plus POS, Orders, Rates, Setup).
+Start with README.md > 3.0 acceptance test. Unpaid table drafts are local.
+Connected dashboard and cash drawer require an owner account.

@@ -1,0 +1,2378 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso",
+    "category": "Coffee",
+    "basePrice": 2.2,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Cappuccino",
+    "category": "Coffee",
+    "basePrice": 3.4,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Latte",
+    "category": "Coffee",
+    "basePrice": 3.8,
+    "emoji": "🥛",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Flat white",
+    "category": "Coffee",
+    "basePrice": 3.6,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Green tea",
+    "category": "Tea",
+    "basePrice": 2.8,
+    "emoji": "🍵",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Croissant",
+    "category": "Bakery",
+    "basePrice": 2.9,
+    "emoji": "🥐",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "bake",
+    "options": [
+      {
+        "id": 42,
+        "name": "Warm it up",
+        "price": 0.0
+      },
+      {
+        "id": 43,
+        "name": "Add butter",
+        "price": 0.3
+      },
+      {
+        "id": 44,
+        "name": "Add jam",
+        "price": 0.3
+      },
+      {
+        "id": 45,
+        "name": "Add chocolate spread",
+        "price": 0.4
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Banitsa",
+    "category": "Bakery",
+    "basePrice": 2.4,
+    "emoji": "🥧",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "bake",
+    "options": [
+      {
+        "id": 42,
+        "name": "Warm it up",
+        "price": 0.0
+      },
+      {
+        "id": 43,
+        "name": "Add butter",
+        "price": 0.3
+      },
+      {
+        "id": 44,
+        "name": "Add jam",
+        "price": 0.3
+      },
+      {
+        "id": 45,
+        "name": "Add chocolate spread",
+        "price": 0.4
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Chocolate muffin",
+    "category": "Bakery",
+    "basePrice": 3.1,
+    "emoji": "🧁",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": null,
+    "options": []
+  },
+  {
+    "id": 31,
+    "name": "Club sandwich",
+    "category": "Food",
+    "basePrice": 6.9,
+    "emoji": "🥪",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "food",
+    "options": [
+      {
+        "id": 29,
+        "name": "NO cheese",
+        "price": 0.0
+      },
+      {
+        "id": 30,
+        "name": "NO ham",
+        "price": 0.0
+      },
+      {
+        "id": 31,
+        "name": "NO onion",
+        "price": 0.0
+      },
+      {
+        "id": 32,
+        "name": "NO tomato",
+        "price": 0.0
+      },
+      {
+        "id": 33,
+        "name": "NO sauce",
+        "price": 0.0
+      },
+      {
+        "id": 34,
+        "name": "Extra cheese",
+        "price": 0.8
+      },
+      {
+        "id": 35,
+        "name": "Add bacon",
+        "price": 1.2
+      },
+      {
+        "id": 36,
+        "name": "Add avocado",
+        "price": 1.0
+      },
+      {
+        "id": 37,
+        "name": "Add egg",
+        "price": 0.8
+      },
+      {
+        "id": 38,
+        "name": "Gluten-free bread",
+        "price": 0.6
+      },
+      {
+        "id": 39,
+        "name": "Toasted",
+        "price": 0.0
+      },
+      {
+        "id": 40,
+        "name": "Sauce on the side",
+        "price": 0.0
+      },
+      {
+        "id": 41,
+        "name": "Cut in half",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Avocado toast",
+    "category": "Food",
+    "basePrice": 7.5,
+    "emoji": "🥑",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "food",
+    "options": [
+      {
+        "id": 29,
+        "name": "NO cheese",
+        "price": 0.0
+      },
+      {
+        "id": 30,
+        "name": "NO ham",
+        "price": 0.0
+      },
+      {
+        "id": 31,
+        "name": "NO onion",
+        "price": 0.0
+      },
+      {
+        "id": 32,
+        "name": "NO tomato",
+        "price": 0.0
+      },
+      {
+        "id": 33,
+        "name": "NO sauce",
+        "price": 0.0
+      },
+      {
+        "id": 34,
+        "name": "Extra cheese",
+        "price": 0.8
+      },
+      {
+        "id": 35,
+        "name": "Add bacon",
+        "price": 1.2
+      },
+      {
+        "id": 36,
+        "name": "Add avocado",
+        "price": 1.0
+      },
+      {
+        "id": 37,
+        "name": "Add egg",
+        "price": 0.8
+      },
+      {
+        "id": 38,
+        "name": "Gluten-free bread",
+        "price": 0.6
+      },
+      {
+        "id": 39,
+        "name": "Toasted",
+        "price": 0.0
+      },
+      {
+        "id": 40,
+        "name": "Sauce on the side",
+        "price": 0.0
+      },
+      {
+        "id": 41,
+        "name": "Cut in half",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Americano",
+    "category": "Coffee",
+    "basePrice": 2.6,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Mocha",
+    "category": "Coffee",
+    "basePrice": 4.2,
+    "emoji": "🍫",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Macchiato",
+    "category": "Coffee",
+    "basePrice": 2.8,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Hot chocolate",
+    "category": "Coffee",
+    "basePrice": 3.9,
+    "emoji": "🍫",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Black tea",
+    "category": "Tea",
+    "basePrice": 2.6,
+    "emoji": "🍵",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Chamomile",
+    "category": "Tea",
+    "basePrice": 2.8,
+    "emoji": "🌼",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Iced latte",
+    "category": "Cold",
+    "basePrice": 4.0,
+    "emoji": "🧊",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Frappé",
+    "category": "Cold",
+    "basePrice": 4.2,
+    "emoji": "🥤",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Lemonade",
+    "category": "Cold",
+    "basePrice": 3.2,
+    "emoji": "🍋",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Orange juice",
+    "category": "Cold",
+    "basePrice": 4.0,
+    "emoji": "🍊",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "drink",
+    "options": [
+      {
+        "id": 1,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 2,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 3,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 4,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 5,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 6,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 7,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 8,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 9,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 10,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 11,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 12,
+        "name": "Iced",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Pain au chocolat",
+    "category": "Bakery",
+    "basePrice": 3.2,
+    "emoji": "🥐",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "bake",
+    "options": [
+      {
+        "id": 42,
+        "name": "Warm it up",
+        "price": 0.0
+      },
+      {
+        "id": 43,
+        "name": "Add butter",
+        "price": 0.3
+      },
+      {
+        "id": 44,
+        "name": "Add jam",
+        "price": 0.3
+      },
+      {
+        "id": 45,
+        "name": "Add chocolate spread",
+        "price": 0.4
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Cinnamon roll",
+    "category": "Bakery",
+    "basePrice": 3.4,
+    "emoji": "🌀",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": null,
+    "options": []
+  },
+  {
+    "id": 29,
+    "name": "Cheesecake slice",
+    "category": "Bakery",
+    "basePrice": 4.5,
+    "emoji": "🍰",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": null,
+    "options": []
+  },
+  {
+    "id": 30,
+    "name": "Baklava",
+    "category": "Bakery",
+    "basePrice": 3.8,
+    "emoji": "🍯",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": null,
+    "options": []
+  },
+  {
+    "id": 33,
+    "name": "Ham & cheese toastie",
+    "category": "Food",
+    "basePrice": 5.5,
+    "emoji": "🧀",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "food",
+    "options": [
+      {
+        "id": 29,
+        "name": "NO cheese",
+        "price": 0.0
+      },
+      {
+        "id": 30,
+        "name": "NO ham",
+        "price": 0.0
+      },
+      {
+        "id": 31,
+        "name": "NO onion",
+        "price": 0.0
+      },
+      {
+        "id": 32,
+        "name": "NO tomato",
+        "price": 0.0
+      },
+      {
+        "id": 33,
+        "name": "NO sauce",
+        "price": 0.0
+      },
+      {
+        "id": 34,
+        "name": "Extra cheese",
+        "price": 0.8
+      },
+      {
+        "id": 35,
+        "name": "Add bacon",
+        "price": 1.2
+      },
+      {
+        "id": 36,
+        "name": "Add avocado",
+        "price": 1.0
+      },
+      {
+        "id": 37,
+        "name": "Add egg",
+        "price": 0.8
+      },
+      {
+        "id": 38,
+        "name": "Gluten-free bread",
+        "price": 0.6
+      },
+      {
+        "id": 39,
+        "name": "Toasted",
+        "price": 0.0
+      },
+      {
+        "id": 40,
+        "name": "Sauce on the side",
+        "price": 0.0
+      },
+      {
+        "id": 41,
+        "name": "Cut in half",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Omelette",
+    "category": "Food",
+    "basePrice": 6.5,
+    "emoji": "🍳",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "food",
+    "options": [
+      {
+        "id": 29,
+        "name": "NO cheese",
+        "price": 0.0
+      },
+      {
+        "id": 30,
+        "name": "NO ham",
+        "price": 0.0
+      },
+      {
+        "id": 31,
+        "name": "NO onion",
+        "price": 0.0
+      },
+      {
+        "id": 32,
+        "name": "NO tomato",
+        "price": 0.0
+      },
+      {
+        "id": 33,
+        "name": "NO sauce",
+        "price": 0.0
+      },
+      {
+        "id": 34,
+        "name": "Extra cheese",
+        "price": 0.8
+      },
+      {
+        "id": 35,
+        "name": "Add bacon",
+        "price": 1.2
+      },
+      {
+        "id": 36,
+        "name": "Add avocado",
+        "price": 1.0
+      },
+      {
+        "id": 37,
+        "name": "Add egg",
+        "price": 0.8
+      },
+      {
+        "id": 38,
+        "name": "Gluten-free bread",
+        "price": 0.6
+      },
+      {
+        "id": 39,
+        "name": "Toasted",
+        "price": 0.0
+      },
+      {
+        "id": 40,
+        "name": "Sauce on the side",
+        "price": 0.0
+      },
+      {
+        "id": 41,
+        "name": "Cut in half",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Caesar salad",
+    "category": "Food",
+    "basePrice": 7.9,
+    "emoji": "🥗",
+    "station": "KITCHEN",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "food",
+    "options": [
+      {
+        "id": 29,
+        "name": "NO cheese",
+        "price": 0.0
+      },
+      {
+        "id": 30,
+        "name": "NO ham",
+        "price": 0.0
+      },
+      {
+        "id": 31,
+        "name": "NO onion",
+        "price": 0.0
+      },
+      {
+        "id": 32,
+        "name": "NO tomato",
+        "price": 0.0
+      },
+      {
+        "id": 33,
+        "name": "NO sauce",
+        "price": 0.0
+      },
+      {
+        "id": 34,
+        "name": "Extra cheese",
+        "price": 0.8
+      },
+      {
+        "id": 35,
+        "name": "Add bacon",
+        "price": 1.2
+      },
+      {
+        "id": 36,
+        "name": "Add avocado",
+        "price": 1.0
+      },
+      {
+        "id": 37,
+        "name": "Add egg",
+        "price": 0.8
+      },
+      {
+        "id": 38,
+        "name": "Gluten-free bread",
+        "price": 0.6
+      },
+      {
+        "id": 39,
+        "name": "Toasted",
+        "price": 0.0
+      },
+      {
+        "id": 40,
+        "name": "Sauce on the side",
+        "price": 0.0
+      },
+      {
+        "id": 41,
+        "name": "Cut in half",
+        "price": 0.0
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Spanish latte",
+    "category": "Specialty",
+    "basePrice": 4.5,
+    "emoji": "🥛",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Caramel macchiato",
+    "category": "Specialty",
+    "basePrice": 4.6,
+    "emoji": "🍯",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Cold brew",
+    "category": "Specialty",
+    "basePrice": 4.2,
+    "emoji": "🧊",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Pistachio latte",
+    "category": "Specialty",
+    "basePrice": 5.2,
+    "emoji": "🥜",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Honey cinnamon latte",
+    "category": "Specialty",
+    "basePrice": 4.6,
+    "emoji": "🍯",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Pumpkin spice latte",
+    "category": "Specialty",
+    "basePrice": 4.8,
+    "emoji": "🎃",
+    "station": "BARISTA",
+    "sizeable": true,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Affogato",
+    "category": "Specialty",
+    "basePrice": 4.8,
+    "emoji": "🍨",
+    "station": "BARISTA",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Turkish coffee",
+    "category": "Specialty",
+    "basePrice": 2.8,
+    "emoji": "☕",
+    "station": "BARISTA",
+    "sizeable": false,
+    "available": true,
+    "optionGroupCode": "special",
+    "options": [
+      {
+        "id": 13,
+        "name": "Oat milk",
+        "price": 0.5
+      },
+      {
+        "id": 14,
+        "name": "Almond milk",
+        "price": 0.5
+      },
+      {
+        "id": 15,
+        "name": "Extra shot",
+        "price": 0.8
+      },
+      {
+        "id": 16,
+        "name": "Decaf",
+        "price": 0.0
+      },
+      {
+        "id": 17,
+        "name": "Vanilla syrup",
+        "price": 0.5
+      },
+      {
+        "id": 18,
+        "name": "Caramel syrup",
+        "price": 0.5
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut syrup",
+        "price": 0.5
+      },
+      {
+        "id": 20,
+        "name": "Whipped cream",
+        "price": 0.5
+      },
+      {
+        "id": 21,
+        "name": "Marshmallows",
+        "price": 0.4
+      },
+      {
+        "id": 22,
+        "name": "Chocolate sprinkles",
+        "price": 0.3
+      },
+      {
+        "id": 23,
+        "name": "Extra hot",
+        "price": 0.0
+      },
+      {
+        "id": 24,
+        "name": "Iced",
+        "price": 0.0
+      },
+      {
+        "id": 25,
+        "name": "Caramel drizzle",
+        "price": 0.4
+      },
+      {
+        "id": 26,
+        "name": "Cinnamon",
+        "price": 0.0
+      },
+      {
+        "id": 27,
+        "name": "Extra foam",
+        "price": 0.0
+      },
+      {
+        "id": 28,
+        "name": "Upgrade to double shot",
+        "price": 1.2
+      }
+    ]
+  }
+]

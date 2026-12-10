@@ -1,131 +1,74 @@
-# Brew POS
+# Brew POS Tablet 3.0 — Operations — native Java Android
 
-Cafe / bakery point-of-sale for one shop: Spring Boot 3 (Java 21) backend plus a web front end served by the
-same application. Menu with sizes and extras, orders with a live barista/kitchen queue, tips, discounts,
-loyalty program, staff logins with roles, and a print service for receipt and ticket printers.
+Landscape counter POS inspired by the supplied dark desktop menu. Native Android views and AndroidX fragments, not a WebView. The original Spring Boot backend is included unchanged under `backend/`. Demo mode requires no account or MySQL.
 
-## Run
+## Windows launch
+1. Extract the ZIP into a new directory. Keep the existing Android Studio, Java 21, SDK and emulator.
+2. Start the existing emulator (or create a Medium Tablet / Pixel Tablet AVD in Device Manager for a larger preview).
+3. Double-click `RUN-APP.cmd` in the folder containing `settings.gradle`. SDK discovery checks user environment, the running adb/emulator executable, older BrewPOS folders in Downloads, and prompts for the SDK Manager path if necessary. The launcher writes local project settings, builds, installs and requests launch.
+4. If you know the SDK path, you can run ` .\RUN-APP.cmd -SdkPath "D:\Android\Sdk"` (replace with actual SDK root). `BUILD-APK.cmd` builds only; `PREPARE-WINDOWS.cmd` prepares for Android Studio.
+5. The APK is `app/build/outputs/apk/debug/app-debug.apk` after building. You can drag it onto a running emulator. Debug signing only; not a Play Store release.
 
-```bash
-mvn test                      # unit + integration tests (in-memory H2)
-mvn spring-boot:run           # dev: file database in ./data, starter menu on first start
+Versions retained from the successful prior build: Java 17 sources, Java 21 Gradle runtime, Gradle 8.13, AGP 8.13.2, AndroidX Fragment 1.8.9, Kotlin BOM 1.8.22, compileSdk 36, targetSdk 35, minSdk 26. API 37 emulator is suitable; API 36 SDK platform is required. Initial downloads may require internet.
+
+## Features
+- Adaptive 2–5 column product grid, categories, search, independently scrollable current order panel, persistent total and payment controls.
+- 35 original products in screenshot order, 45 original priced/free modifier definitions across four groups. Sizes 250/350/450 ml (-0.40/0/+0.60 EUR). Available extras depend on the product. Sugar, temperature and additional milk preferences are transmitted as free preparation requests (not guaranteed ingredients or separately priced options). Free text is limited to 80 characters combined, matching the API.
+- Dine-in/takeaway, table or name, order note, quantities, distinct customized lines, customer phone/name and lookup, discount 0/10/20%, tip 0/5/10/15% or custom amount, cash/change and recorded card payments. Demo lookup uses local history; connected lookup returns server points/tier. Demo print selections produce on-screen receipt and station ticket previews; connected selections request the existing backend print queue. No physical printer or payment terminal integration in Android.
+- Separate CheckoutActivity receives order details and cart via Intent, returns a result. Orders, Rates and Setup remain available. Orders can progress through NEW, PREPARING, READY, DONE. Frankfurter rates via SyncService, cached in SQLite, independent of backend.
+- SQLite v2 adds draft table, clears only the cached demo catalogue to import new modifiers; keeps existing sales and rate cache. Sales and draft clearing run in one local transaction. Cart/details saved on worker after edits. Connected menu fetches live option IDs; server remains authoritative for stock, prices and payment validation. Demo sales never upload. Session credentials are not persisted. Switching demo/connected modes clears the active basket; parked table orders remain in their local account scope.
+
+## Acceptance checks on your emulator
+1. Launch, check horizontal layout, scroll categories/grid/sidebar. On a landscape phone the grid has fewer columns than on a tablet.
+2. Add large Latte, Oat milk and Extra shot: 3.80 + 0.60 + 0.50 + 0.80 = 5.70. Add two units: 11.40. Select 10% discount and 5% tip: total 10.77. Pay 20 EUR cash: change 9.23.
+3. Add two differently customized drinks: distinct cart lines. Change quantity, test clear confirmation, cancel checkout, verify draft remains. Restart before checkout and verify draft; finish sale and verify empty cart and history.
+4. Select kitchen and receipt flags; demo previews should include correct station items. Open Orders, advance status, restart and verify persistence. Look up a customer phone used on a prior demo sale.
+5. Open Rates, fetch, check date and cached rates; offline reload should show last downloaded values.
+6. Optional: connect to Spring Boot, verify option groups, customer lookup, receipt and kitchen queue. Use test data and a simulated printer, not a real payment system.
+
+## Local unit test
+With JDK 21: `javac -d test-out app/src/main/java/com/brewpos/mobile/SaleMath.java tests/SaleMathTest.java` then `java -cp test-out com.brewpos.mobile.SaleMathTest`.
+
+## Connect to your existing backend (optional)
+
+In another PowerShell terminal, with Java 21 and Maven installed (or use IntelliJ Maven tool window):
+
+```powershell
+cd backend
+$env:BREW_OWNER_PASSWORD = 'ChooseATemporaryPassword123!'
+mvn spring-boot:run
 ```
 
-Open http://localhost:8080 (or `http://<computer-ip>:8080` from a tablet on the same Wi-Fi).
+The provided backend uses embedded file H2 by default; PostgreSQL is optional. The environment password applies only on first creation of the owner account. If the owner already exists, use its existing password. Open http://localhost:8080 on the PC to check the server. In mobile Setup enter `http://10.0.2.2:8080` (emulator) or `http://YOUR-PC-LAN-IP:8080` (physical phone), username `owner`, and password. On first login fill the new password field (8+ characters, different from current), or complete the password change using the web UI before signing in. Press Connect. The existing Spring Security cookie/CSRF flow is preserved. Debug HTTP is permitted for development only; release manifest requires HTTPS.
 
-**First login:** the first start creates the user `owner`. Its random password is printed once in the console
-log (a boxed `First start: created login owner ...` message). To choose it yourself, set `BREW_OWNER_PASSWORD`
-(8+ characters) before the first start. Either way you must pick your own password at first login.
-Then add your staff on the **Staff** tab.
+The mobile client implements a focused subset of the full POS. Owner reports and opening/closing cash-drawer shifts are available in the Dashboard. Advanced loyalty administration, printer management, shift history, staff administration and fiscal integration remain in the original web client. If the server requires an open shift, an owner can open it in the tablet Dashboard or the web client. Connected sales transmit the selected receipt and ticket flags to the existing server print queue. No automatic retry of order POST: if the connection fails ambiguously, inspect the server queue before creating another order. There is no offline-to-server sale reconciliation or guarantee against duplicate sales across a crash; this is a coursework app, not production-ready POS software.
 
-Production database (PostgreSQL): see **Database** below, then run with `-Dspring-boot.run.profiles=postgres`.
+See VALIDATION.txt for the verification boundary.
 
-## Database
+## New in 3.0: Operations
 
-The schema lives in `src/main/resources/db/migration/` (Flyway): `V1__schema.sql` builds every table,
-`V2__starter_menu.sql` loads the starter menu. The application applies pending migrations by itself at start-up,
-for H2 and PostgreSQL alike, and refuses to start if the tables do not match the code (`ddl-auto: validate`; set
-it to `none` in `application.yml` only if you must). Never edit a migration that has been applied: add a
-`V3__...sql` file instead.
+### Kitchen display
+- Three preparation lanes: NEW, PREPARING and READY. DONE and VOIDED are not active tickets.
+- Oldest first, elapsed time, orange warning after ten minutes (configurable in `KitchenFragment.java`), order number, table/takeaway name, notes, station and customized line details.
+- ALL / BARISTA / KITCHEN filters; updates every five seconds while the screen is visible. The same order-level status is shared with Orders. An action changes the **whole order**, not only the filtered station; confirmation makes this explicit. Handover removes the order from the active board.
+- Demo: reads and updates SQLite. Connected: reads `/api/orders/queue` and calls the existing `/api/orders/{id}/advance` endpoint. A status read before advance detects many stale taps but cannot guarantee atomic compare-and-set across multiple clients; the original server has no expected-status parameter.
 
-**Build a PostgreSQL database** (needs `psql`; run as a user who may create roles, e.g. `postgres`):
+### Table management
+- Fixed demonstration floor plan: 12 tables (four 2-seat, six 4-seat, two 6-seat). Seating is manual; active paid preparation is also indicated. Release after the guests leave, with no pending basket or active paid order.
+- Start at a table, add items, select Hold / manage tables in the POS sidebar, then Manage > Hold current basket at this table. Parked baskets are **unpaid**: no sale, no production ticket and no revenue until checkout. Resume from the table card with an empty counter basket.
+- Transfer an unpaid basket to a free table; preserves product options, notes and adjustments. Transfers are unavailable if that table still has an active paid order or counter basket.
+- Split bill: with an empty counter basket, choose quantities from an unpaid table. Selected items go to the counter for normal cash/card checkout, the remainder stays parked. Percentage discount/tip applies to each separate bill (cent rounding may differ). A fixed cash tip must be removed before splitting. Split is item-based, not partial tender or equal-amount splitting.
+- Table state is stored in SQLite v3 in `table_state`, scoped to the current account (or demo). Park/resume/split/transfer use transactions. Existing catalog, draft, sales and rates survive the migration. In connected mode the *paid* queue is shared via the backend; **unpaid tables and seating are local to the tablet/account, not synchronized across staff devices**. No reservation or editable floor-plan designer yet.
 
-```bash
-export DB_PASSWORD='choose-one'         # optional: a password is generated and printed if you omit it
-./database/build-database.sh            # creates role "brewpos" + database "brewpos", applies migrations, checks the result
-./database/build-database.sh --sql-only # same, but applies the SQL files with psql (no Java needed)
-```
+### Management dashboard
+- Today / last 7 / last 30 days, Europe/Sofia shop calendar. Recorded revenue after discount, before tips; cash/card breakdown (also before tips), orders, voided count, average, tips and discounts. Hourly bar chart and five best sellers by quantity. Sales by operator show attributed revenue and order count, not performance or attendance.
+- Demo: reads actual local paid orders from SQLite, excludes voided sales and parked unpaid baskets. No sample transactions, tax calculation or simulated physical drawer. Connected mode: owner-only `/api/reports/summary` and `/api/reports/orders`; includes server VAT. Dashboard's cash drawer uses `/api/shifts/current`, `/api/shifts/open`, `/api/shifts/close` and displays expected cash/closing variance. Drawer actions update the real connected server, not just the UI. No automatic retries of uncertain requests.
+- Backend configuration uses Europe/Sofia by default; if changing `brew.timezone`, adjust `Operations.SHOP` to match. Reports and staff details are fetched separately and can differ slightly during concurrent sales. No physical cash drawer or card terminal control.
 
-It is safe to run again: existing data is left alone and only missing migrations are applied. Override with
-`DB_NAME`, `DB_USER`, `PGHOST`, `PGPORT`, `PGSUPERUSER` (and `PGPASSWORD` if that account has a password). Then start the app with the `postgres` profile (`DB_URL`, `DB_USER`,
-`DB_PASSWORD` environment variables).
-
-**Backups:** `./database/backup.sh` writes a dated `pg_dump` file to `./backups` and keeps the newest 30 (`KEEP=`).
-Nightly at 03:00 via cron: `0 3 * * * cd /opt/brew-pos && DB_PASSWORD=... ./database/backup.sh`.
-`./database/restore.sh backups/<file>` replaces the database contents after a confirmation (`--yes` skips it).
-Copy backups off the computer too. The scripts are bash: on Windows use WSL or Git Bash.
-
-## Roles
-
-| | Owner | Cashier | Barista |
-|---|:-:|:-:|:-:|
-| Take orders, take payment | yes | yes | |
-| Barista / kitchen screens, move orders along | yes | yes | yes |
-| Customers and loyalty | yes | yes | |
-| Mark items sold out, set stock counts | yes | yes | |
-| Open / close the cash-drawer shift (cashier does not see the expected amount) | yes | yes | |
-| Edit menu and prices, void orders | yes | | |
-| Sales reports, CSV, shift history, staff, shop settings, printer status | yes | | |
-
-Accounts are deactivated, never deleted, so old orders keep the name of who made them. Deactivating someone
-or changing their role takes effect on their next click. Five wrong passwords lock an account for 5 minutes.
-
-## Printing
-
-Receipts and tickets are saved as **print jobs** in the database together with the sale, then a background
-worker sends them to the printers and retries (5 s, 15 s, 45 s ...) if a printer is off. A printer problem can
-never block or undo a sale, and nothing is lost if the server restarts. The **Printers** tab shows waiting and
-failed jobs, with a Retry button and a test-page button.
-
-Set printers in `src/main/resources/application.yml` (or environment variables):
-
-```yaml
-brew:
-  printing:
-    width: 42              # 42 characters for 80 mm paper, 32 for 58 mm
-    open-drawer-on-cash: true
-    printers:
-      receipt: { type: NETWORK, host: 192.168.1.50, port: 9100 }   # Ethernet / Wi-Fi printer
-      barista: { type: NETWORK, host: 192.168.1.51 }
-      kitchen: { type: FILE, device: /dev/usb/lp0 }                 # USB on Linux
-```
-
-- A station with no printer of its own uses the `receipt` printer, so **one printer for everything works**.
-- `FILE` also covers a printer shared on Windows (`\\\\PC-NAME\\ShareName`) and a Bluetooth printer paired as a serial port (`COM5`, `/dev/rfcomm0`).
-- Leave `printers` as `LOG` while testing: slips appear in the server log.
-- Letters outside the printer's character table print as `?`. `charset` (Java name) and `code-page` (printer number) must match the printer; see its manual. Bulgarian/Cyrillic needs a Cyrillic table such as `CP866` with the matching number.
-- Station tickets print bold and double height with no prices; the receipt prints normal size.
-
-## API (all under `/api`, session cookie, CSRF header `X-XSRF-TOKEN` on non-GET calls)
-
-| Path | Who | Purpose |
-|---|---|---|
-| `POST /auth/login` (form `username`, `password`), `POST /auth/logout`, `GET /auth/me`, `POST /auth/change-password` | all | Session |
-| `GET /auth/config` | all | Shop name, coupon rules, whether shifts are required |
-| `GET /menu`, `/menu/option-groups`, `/menu/sizes` | all | Menu data |
-| `PATCH /menu/{id}/availability`, `PATCH /menu/{id}/stock` (`quantity` or null, `lowStockThreshold`) | owner, cashier | Sold out switch, stock count |
-| `GET /menu/low-stock` | all | Items at or below their warning level |
-| `GET /shifts/current` (204 if none), `POST /shifts/open`, `POST /shifts/close` | owner, cashier | Cash drawer shift |
-| `GET /shifts` | owner | Shift history with differences |
-| `GET/PUT /settings` | owner | Shop name, address, phone, VAT number and rate, receipt footer |
-| `POST/PUT/DELETE /menu` | owner | Edit menu |
-| `POST /orders` | owner, cashier | Create order and payment; queues the slips |
-| `GET /orders/queue`, `POST /orders/{id}/advance`, `GET /orders/{id}/tickets`, `GET /events` (live stream) | all | Barista / kitchen |
-| `GET /orders/{id}/receipt`, `POST /orders/{id}/print?what=all|receipt|tickets` | owner, cashier | Show / reprint |
-| `POST /orders/{id}/void` | owner | Void, reverses loyalty |
-| `GET/POST /customers` | owner, cashier | Loyalty members |
-| `GET /reports/summary`, `/reports/orders`, `/reports/orders.csv` | owner | Reports |
-| `GET/POST/PUT /staff`, `POST /staff/{id}/reset-password` | owner | Staff |
-| `GET /print/printers`, `/print/jobs?status=`, `POST /print/jobs/{id}/retry`, `POST /print/test` | owner | Printer tools |
-
-## Rules the server enforces
-
-- Prices always come from the database, never from the request.
-- `total = max(0, subtotal - discount% - coupon)`; the tip is added on top and reported separately.
-- Loyalty: 1 point per EUR 1; Silver (EUR 100 spent) 1.5x, Gold (EUR 300) 2x; 50 points = EUR 5 coupon. All placeholders (`LoyaltyTier`, `application.yml`).
-- Cash must cover the amount due; change is calculated on the server.
-- Stock: an item with a stock number counts down with each sale, cannot be oversold ("Only 1 left of ..."), switches itself off at zero, and is returned by a void. Leave the number empty for items you do not count.
-- VAT: prices include VAT. The rate in Settings is stored on each sale when it is made, so changing it later never rewrites old sales; receipts and the Sales tab show the VAT included.
-- Shifts: one open shift at a time; expected cash = opening float + cash payments of the shift (not cards, not voided orders). Set `brew.shifts.required: true` to refuse orders while no shift is open.
-- A person who must change their password can call nothing but change-password, me, config and logout (403 `PASSWORD_CHANGE_REQUIRED`).
-
-## Known gaps
-
-- **Use HTTPS if the app is reachable beyond your own counter network** (put it behind a reverse proxy such as Caddy, then set `server.servlet.session.cookie.secure: true`). Over plain HTTP on a shop Wi-Fi, passwords cross the network unencrypted.
-- Order status is shared by all stations: if the barista marks an order ready, the kitchen sees it ready too.
-- No offline mode: if the Wi-Fi drops, the tablets cannot take orders until it returns.
-- The server cannot detect a printer that is out of paper or jammed, only one it cannot reach.
-- Receipts are ordinary receipts, not fiscal ones: no fiscal-device integration (check your local tax rules).
-- Voiding an order after its shift was closed does not change that shift's stored figures.
-- When stock reaches zero the item is switched off; voiding switches it on again, even if someone had switched it off by hand.
-- The Java code has not been compiled or run by me (package downloads were blocked where I worked). The SQL migrations and the database scripts were tested on a real PostgreSQL 16; the pure calculations and the page's JavaScript were checked separately. Run `mvn test` first and report anything that fails. The `--sql-only` path of the build script is the better-tested one; the default path (starting the app in migrate-only mode) is not.
+## 3.0 acceptance test — recommended order
+1. Start Table 1, add two differently customized drinks and a food item, then hold the basket at Table 1. Start Table 2, add an item and hold it. Restart the app and confirm both unpaid orders remain; Dashboard must exclude them.
+2. Transfer Table 2 to an available Table 5. Confirm the original table is free, the moved order and its modifiers are intact. Resume Table 5, pay and confirm the sale appears in Orders and Kitchen. Leave it seated until the guests leave; mark ready, hand over, then release the table.
+3. Split Table 1 by selecting just one item or one of several units. Pay the selected bill; the other items remain at Table 1. Resume and pay the remainder. Check sale totals, split quantities and retained modifiers. A zero/all selection must be rejected. Check a fixed tip split is blocked.
+4. Kitchen: verify BARISTA shows drinks, KITCHEN shows food, ALL shows both. Advance an order through NEW > PREPARING > READY > DONE; note age and preparation note. Order disappears only at DONE. Refresh Orders and confirm matching status. Return later and check persisted status.
+5. Dashboard: check Today and both longer periods. Compare total, average, cash/card, discounts and tips to order history; unpaid orders must not appear. No orders shows zero values. Check hourly and best sellers and demo operator.
+6. Optional connected mode: use a disposable test backend database and an owner account, check live queue changes from another client, reports and staff attribution. Open a test shift with starting float, record a cash sale, close with counted cash, check variance. Do not test closing a real live shop shift. Sign in as cashier/barista and verify owner dashboard is inaccessible. Actual server concurrency and permission tests remain to be run.

@@ -1,0 +1,9 @@
+BREW POS TABLET 3.0 — OPERATIONS — validation
+PASS: JDK compiler parser accepted all 20 Android Java files with Java 17 syntax.
+PASS: 8 pure Java pricing assertions run (existing SaleMathTest).
+PASS: SQLite DDL and additive v3 migration exercised with Python sqlite3; pre-existing sales, draft and rates retained. SQL transaction model for park/transfer/resume, simulated rollback and scope isolation checked. These are SQL-level checks, not Android SQLiteOpenHelper runtime tests.
+PASS: Android XML resources/manifests parsed.
+PASS: Original menu asset unchanged; all 72 original backend files byte-identical to Tablet 2.0.
+PASS: Gradle/AGP/AndroidX/Kotlin BOM/SDK versions unchanged; only app version incremented.
+REVIEW: Kitchen queue, advance, reports, staff attribution and shift API shapes compared with original controllers, DTOs and security configuration. Kitchen mutations are whole-order, and unpaid tables remain local to the current account/tablet.
+NOT RUN: Android Gradle compilation, emulator tests, real Android SQLite migration, multi-client concurrency, live Spring Boot endpoints or Windows launcher. Android SDK and Windows runtime unavailable here. A Java syntax parse is not an Android type check. APK must be generated locally. See README.md > 3.0 acceptance test.
